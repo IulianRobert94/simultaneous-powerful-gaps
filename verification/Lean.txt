@@ -1,0 +1,52 @@
+structure Simultaneous.Comparisons (z k a h : ℝ) : Prop
+number of parameters: 4
+fields:
+  Simultaneous.Comparisons.A80 : 80 ≤ z - k → z < 84.65 + a * h
+  Simultaneous.Comparisons.A141 : 141 ≤ z - k → z < 81 + a * h
+  Simultaneous.Comparisons.A252 : 252 ≤ z - k → z < 80.6 + a * h
+  Simultaneous.Comparisons.B81 : 81 ≤ z - k → z < 81 + 32.12 * h
+  Simultaneous.Comparisons.B84 : 84 ≤ z - k → z < 80.70 + 32.12 * h
+  Simultaneous.Comparisons.B87 : 87 ≤ z - k → z < 80.35 + 32.12 * h
+  Simultaneous.Comparisons.B94 : 94 ≤ z - k → z < 79.85 + 32.12 * h
+  Simultaneous.Comparisons.B102 : 102 ≤ z - k → z < 79.20 + 32.12 * h
+  Simultaneous.Comparisons.B109 : 109 ≤ z - k → z < 78.75 + 32.12 * h
+  Simultaneous.Comparisons.B115 : 115 ≤ z - k → z < 78.46 + 32.12 * h
+  Simultaneous.Comparisons.B133 : 133 ≤ z - k → z < 77.98 + 32.12 * h
+  Simultaneous.Comparisons.B137 : 137 ≤ z - k → z < 77.95 + 32.12 * h
+constructor:
+  Simultaneous.Comparisons.mk {z k a h : ℝ} (A80 : 80 ≤ z - k → z < 84.65 + a * h) (A141 : 141 ≤ z - k → z < 81 + a * h)
+    (A252 : 252 ≤ z - k → z < 80.6 + a * h) (B81 : 81 ≤ z - k → z < 81 + 32.12 * h)
+    (B84 : 84 ≤ z - k → z < 80.70 + 32.12 * h) (B87 : 87 ≤ z - k → z < 80.35 + 32.12 * h)
+    (B94 : 94 ≤ z - k → z < 79.85 + 32.12 * h) (B102 : 102 ≤ z - k → z < 79.20 + 32.12 * h)
+    (B109 : 109 ≤ z - k → z < 78.75 + 32.12 * h) (B115 : 115 ≤ z - k → z < 78.46 + 32.12 * h)
+    (B133 : 133 ≤ z - k → z < 77.98 + 32.12 * h) (B137 : 137 ≤ z - k → z < 77.95 + 32.12 * h) : Comparisons z k a h
+def Simultaneous.Spectral : ℝ → Prop :=
+fun a =>
+  ∀ {A B J : ℕ},
+    0 < A → 0 < B → 0 < J → A.Coprime B → A = B + J ∨ B = A + J → Comparisons (bits (max A B)) (bits J) a (weight A B J)
+def Simultaneous.FullAt : ℕ → ℕ → Prop :=
+fun r N => ∀ (p : ℕ), Nat.Prime p → p ∣ N → p ^ r ∣ N
+def Simultaneous.cutoff : ℕ → ℝ :=
+fun K => if K = 1 then 81 else 80.6
+def Simultaneous.exponent : ℝ :=
+46 / (3 - √(40 - 72 * √(3 / 11)))
+Simultaneous.simultaneous (P : Spectral exponent) {U V K : ℕ} (hU : 0 < U) (hV : 0 < V) (hK : 0 < K)
+  (he : U = V + K ∨ V = U + K) (h₃ : FullAt 3 U) (h₂ : FullAt 2 V) :
+  have g := U.gcd V;
+  have R := ↑(UniqueFactorizationMonoid.radical K);
+  have X := ↑(max U V);
+  X < 2 ^ cutoff K * max (↑K) (↑g * R ^ exponent) ∧
+    2 ^ cutoff K * max (↑K) (↑g * R ^ exponent) ≤ 2 ^ cutoff K * ↑K ^ exponent
+Simultaneous.weighted (P : Spectral exponent) {A B J : ℕ} (ha : 0 < A) (hb : 0 < B) (hj : 0 < J) (hc : A.Coprime B)
+  (he : A = B + J ∨ B = A + J) (hmax : ∀ (p : ℕ), J.factorization p ≤ 12) :
+  ↑(max A B) < 2 ^ (81 + exponent * weight A B J)
+'Simultaneous.nonunit_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.weighted_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.weight_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.radius_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.weight_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.factor_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.reduced_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.exponent_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]

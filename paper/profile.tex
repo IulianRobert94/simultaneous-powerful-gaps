@@ -1,0 +1,709 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={A simultaneous cutoff and exponent for cube-full and powerful integers},pdfauthor={Iulian Robert Andrei}}
+\definecolor{ink}{HTML}{123547}
+\definecolor{accent}{HTML}{096960}
+\definecolor{teal}{HTML}{096960}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{A simultaneous cutoff and exponent}}
+\fancyhead[R]{\small\color{ink}Iulian Robert Andrei}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\sep}{\enspace$\cdot$\enspace}
+\newcommand{\Sref}[1]{\S\ref{#1}}
+\setlength{\parskip}{3pt plus 0.9pt minus 0.8pt}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{1.6em}
+\renewcommand{\arraystretch}{1.12}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\1}{\mathrm 1}
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\CalH}{\mathcal H_{48}^{\mathrm{A,B}}}
+\newcommand{\vv}{\nu}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\EF}{\partial_F}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\slot}{\mathcal V}
+\newcommand{\ph}{\varphi}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{definition}[theorem]{Definition}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\widowpenalty=10000 \clubpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{accent}\textbf{NUMBER THEORY}\hfill 26 December 2026}\par
+\vspace{2pt}\hrule height .6pt
+\vspace{12pt}
+{\raggedright\LARGE\bfseries\color{ink}A simultaneous cutoff and exponent\\for cube-full and powerful integers\par}
+\vspace{10pt}
+\noindent{\large Iulian Robert Andrei}\par
+\noindent{\small Independent researcher, Bucharest, Romania\\
+\href{mailto:andreiiulianrobert@gmail.com}{andreiiulianrobert@gmail.com}\sep
+\href{https://github.com/IulianRobert94}{github.com/IulianRobert94}}\par
+\vspace{12pt}
+
+
+\begin{abstract}
+\noindent
+Assuming a specified relative spectral height inequality and its local rules for two order profiles, we combine a binary cutoff of $81$ with a gap exponent of $31.7010423472\ldots$ for cube-full and powerful integers. This gives a conditional answer to an optimization question of Pineda Montoya. For distances greater than one the binary constant is $80.6$. We retain the dependence of the archimedean error on the ratio of size to distance and use a local saving when that ratio may be small. Exact rational arithmetic checks the numerical comparisons. Lean checks the final deduction from twelve explicit comparison inequalities.
+\end{abstract}
+
+\section{Results}
+
+A positive integer is \emph{cube-full} if every prime divisor occurs at least three times, and \emph{powerful} if each occurs at least twice. For distinct positive integers $U,V$ write
+\[
+ X=\max(U,V),\quad K=|U-V|,\quad g=\gcd(U,V),\quad
+ R_0=\rad K=\prod_{p\mid K}p.
+\]
+Let
+\[
+ \rho=3-\sqrt{40-72\sqrt{3/11}},\quad
+ \beta=\frac{46}{\rho},\quad b(1)=81,\quad b(K)=80.6\quad(K\ge2).
+\]
+Our external input $\CalH$ is stated in \Sref{s:input}. In particular we need the comparison for variable gaps. We do not infer it from its restriction to unit distance.
+
+\begin{theorem}\label{t:main}
+Assume $\CalH$. If $U$ is cube-full and $V$ is powerful, then
+\begin{equation}\label{eq:main}
+ X<2^{b(K)}\max\{K,g R_0^\beta\}\le 2^{b(K)}K^\beta .
+\end{equation}
+Both orders of the two integers are allowed.
+\end{theorem}
+
+The exponent $\beta=31.7010423472\ldots$ was obtained by justin \cite[Theorem~1]{J} with binary constant $88$. A second profile in that work gives constant $84$ with exponent $32.11237\ldots$. Pineda Montoya \cite[Theorem~5.9]{P} gives constant $81$ with exponent $32.12$. The last sentence of \cite[\S9, p.~45]{P} asks whether the small cutoff and the smaller exponent can be attained together. Theorem~\ref{t:main} answers that question under the two-profile specialization below. Taking the minimum of the two previously available bounds alone would leave a loss at intermediate gaps.
+
+\paragraph{Reduced endpoints.}
+Set $A=U/g$, $B=V/g$, $J=|A-B|$, $M=\max(A,B)$. For any coprime distinct positive $A,B$ we shall use the same $J,M$. Write
+\[
+ m=\vv_p(A),\qquad n=\vv_p(B),\qquad \ell=\vv_p(J).
+\]
+At most one of these orders is positive. Write $x_+=\max(x,0)$ and define
+\begin{equation}\label{eq:weights}
+ W_p=\begin{cases}
+ 16(3-m)_+ & m>0,\\
+ 24(2-n)_+ & n>0,\\
+ (12-\ell)_++(36-\ell)_+ & \ell>0,\\
+ 0&\text{otherwise}.
+ \end{cases}
+ \qquad
+ H=\frac1{46}\sum_p W_p\log_2 p .
+\end{equation}
+
+\begin{theorem}\label{t:weighted}
+Assume $\CalH$. For any coprime distinct positive $A,B$ with $\vv_p(J)\le12$ at every prime,
+\[
+ M< 2^{81+\beta H}=2^{81}\prod_p p^{W_p/\rho}.
+\]
+\end{theorem}
+
+This second estimate does not require multiplicity conditions on $A,B$. We use the charges of \cite{J} and can discard the optional additional savings of \cite[\S5.9]{P}.
+
+\begin{corollary}\label{c:hall}
+Under $\CalH$, for positive integers $x,y$ with $x^3\ne y^2$ and $K=|x^3-y^2|$,
+\[
+ |x^3-y^2|>2^{-b(K)/\beta} x^{3/\beta}.
+\]
+For any distinct perfect powers of positive integers, with exponents at least two and distance $K\ge10^7$, the larger power is less than $K^{35.17}$.
+\end{corollary}
+\begin{proof}
+Use $U=x^3,V=y^2$ in \eqref{eq:main}. The exponent $3/\beta$ is unchanged from \cite[Corollary~3]{J}. For the second assertion, if both numbers are squares with larger square $u^2$, then $K\ge2u-1\ge u$. Otherwise one exponent is at least three and we may use the theorem. Since $\beta<31.702$ and $2^{20150}<10^{6069}$, we have $2^{80.6}<(10^7)^{35.17-31.702}$.
+\end{proof}
+
+The proof of Theorem~\ref{t:main} uses no classification of small pairs. In particular \eqref{eq:main} at $K=1$ is a size bound. For Erd\H{o}s problem~366 one also needs the finite classification. It already appears conditionally in \cite[Corollary~2]{J} and \cite[Corollary~5.10]{P}. We neither repeat that computation nor discharge the spectral assumptions.
+
+\section{The external comparison}\label{s:input}
+
+All logarithms without subscripts are natural. We specify the normalization in detail because a change of embedding convention changes the constant. We use the degree-48 cover in \cite[\S3]{J}, obtained from the quartic in \cite[\S\S8--9]{H} and the split coordinates of \cite[\S15]{E}.
+
+\subsection{Data and constants}
+
+Let $A,B$ be as above with $M/J\ge2^{80}$. Write $C_0=A-B$, $y=A/C_0$. With $T=Z^{12}$ take the 48 roots in $Z$ of
+\begin{equation}\label{eq:quartic}
+ f(Z)=C_0(T-1)(T-9)^3+64AT^3 .
+\end{equation}
+Set $F=\Q(\sqrt3)$, $\zeta=\exp(\pi\ii/6)$, and choose a finite Galois extension $E/\Q$ containing $\zeta$ and all the roots. For each root use
+\[
+ P_Z=[\zeta-\zeta^{-1} Z:Z-1],\qquad
+ Q_\sigma=\begin{pmatrix}2&\sigma(\sqrt3)\\\sigma(\sqrt3)&2\end{pmatrix}
+ \quad(\sigma:E\hookrightarrow\C).
+\]
+The squared norm of a row at $\sigma$ uses $Q_\sigma$. With $v\mid p$ normalized by $\vv(p)=1$, put $n_v=[E_v:\Q_p]/[E:\Q]$. The height $h([x])$ of a nonzero row is the mean log norm over embeddings minus
+$\sum_{p,v\mid p}n_v\log p\min_j\vv(x_j)$.
+The coordinate change has determinant a unit, since $\zeta-\zeta^{-1}=\ii$. Its squared norm on the displayed row is $1+|\sigma Z|^2$. The twelve directions $P_\omega$, $\omega^{12}=1$, belong to $\mathbb P^1(F)$ by complex conjugation and have height $(\log2)/2$. No $P_Z$ belongs to this line over $F$ because no root has modulus one, as seen in \Sref{s:arch}.
+
+The two order functions $o$ are one on $[1,11)$, zero outside, and two on the subsets in the table.
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Profile & Order-two region & Source\\
+\midrule
+A & $[1+\rho,7-\rho)\cup[5+\rho,11-\rho)$ & \cite[\S3]{J}\\
+B & $[12/5,48/5)$ & \cite[\S5]{P}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here B denotes Pineda Montoya's profile, distinct from the second profile of \cite{J}. Write $d\mu=dz/z^2$, $R=\int o\,d\mu$ and $\lambda=R^{-1}\int_{o=2} d\mu$.
+
+To specify the upper constant $\Phi$ in \cite[(7)--(8), Appendix A]{J}, replace each interval $[u,v)$ of constant positive order $j$ by $(l,h,j)=(1/v,1/u,j)$. Denote these triples by $I$, and a second one by $I'=(l',h',j')$. Put $f_0(x)=x\log x$ for $x>0$, $f_0(0)=0$, $\Gamma_0=\gamma_{\rm Euler}+\log(2\pi)$. Define
+\begin{align*}
+ C_*={}&\tfrac12\sum_I j^2
+  \big(f_0(h)-f_0(l)-f_0(h-l)-(h-l)\Gamma_0\big)\\
+ &-\tfrac12\sum_{h\le l'} jj'
+  \big(f_0(h'-l)-f_0(l'-l)-f_0(h'-h)+f_0(l'-h)\big),\\
+ D_+={}&\tfrac14\sum_{I,I'}jj'
+  \big(f_0(h+h')-f_0(h+l')-f_0(l+h')+f_0(l+l')\big),\\
+ S_*={}&\tfrac12\sum_{I,I'} jj'\sum_{(p,q)\in\cP}\log p\,
+  \pos{\min(h,h'/q)-\max(l,l'/q)},\\
+ \cP={}&\{(2,2),(2,4),(2,8),(3,3),(3,9)\}.
+\end{align*}
+The second sum in $C_*$ is over distinct pairs counted once, while $D_+$ and $S_*$ use all ordered pairs. Our normalization is
+\begin{equation}\label{eq:phi}
+ \Phi=\frac{C_*+D_++S_*}{2R}+\frac{1+2\lambda}{8}\log12 .
+\end{equation}
+
+
+\subsection{Local readings and the hypothesis}
+
+We state what we use from the relative extension of the independent-orders comparison. This avoids inferring a coefficient-change or stability statement for a new profile from the final numerical bounds of an earlier paper.
+
+Fix a place $v\mid p$ and use the identity embedding of $F$ at $v$. In the relative frame of \cite[\S10.2]{O}, based on
+$W(\mathcal O_{\C_p^\flat})\otimes_{\Z}\mathcal O_F$, let $\theta_i$ be the evaluation using the $i$th Frobenius power on the first factor, $\xi_i$ a generator of its kernel on the selected component, and $[t]_i$ the transported bracket of a scalar. Write $v_j(X)=\vv(\theta_jX)$. At $p=2,3$ the slots use one component, with
+\begin{equation}\label{eq:frame}
+ v_j(\xi_i)=\tfrac12\min(1,p^{j-i})\quad(j\ne i),\qquad
+ v_j([t]_i)=p^{j-i}\vv(t).
+\end{equation}
+At base frequency $1\le u<p$ the slot of index $i\ge0$ has order $o(p^iu)$. Use an integral unimodular basis over the local coefficient ring with first row a flag $\alpha_v\in\mathbb P^1(F)$. In a primitive chart the marked row is $(1,t)$ up to a unit. Shift the input columns by brackets with valuations $\pm u w_v/2$, for $w_v\ge0$. At slot $i$ the shifts are $\pm p^iuw_v/2$.
+
+Use integral input columns, with the positive shift in the first component and the negative shift in the second. The first reading is evaluation of the shifted column against the lifted row. On its kernel divide by $\xi_i$ before evaluation for the second reading. At each step the pivot is the minimum output valuation on the common kernel of all previous readings. Readings at different slots can be interleaved, preserving order at each slot. Let $\slot_v(P)$ be the sum of the pivots with factors $p^{-i}$ integrated against $du/u^2$, in valuation units and before the relative corrections. Shifts outside the value group are interpreted by continuity.
+
+For an integral coordinate $t$ we use the first coefficient
+$\EF t=\theta_i((\widetilde t-[t]_i)/\xi_i)$ in the relative frame, with compatible brackets and the algebraic lift modulo $\xi_i^2$ after inverting $p$. Let $\partial$ denote the corresponding absolute coefficient and $\cL(t)=\partial t/t$ for $t\ne0$.
+
+\begin{hypothesis}[$\CalH$]\label{hyp:main}
+For every fibre \eqref{eq:quartic} with $M/J\ge2^{80}$ and both profiles above, assume the following comparison for the described readings, with the same frame and coefficient rules.
+For each $P=P_Z$ and the finitely supported nonnegative weights used below, with flag $P_\omega$ whenever $w_v>0$,
+\begin{equation}\label{eq:spectral}
+ \sum_{p,v\mid p}n_v\log p\,
+      \big(\slot_v(P)-w_v\log 2\big)\le R\big(h(P)+\Phi\big).
+\end{equation}
+This includes the comparison for these points even if stability needs a separate argument. The local rules required on the same data are as follows.
+\begin{itemize}
+\item The frame, shifts, kernel divisions, compatible lifts and interleaving rules just described hold. In particular $X-[\theta_iX]_i$ is divisible by $\xi_i$ for an integral input on that component.
+\item Logarithmic coefficients obey the product rule modulo integral errors. First coefficients of sums and products of integral elements obey the additive and Leibniz rules up to integral errors. Integral unramified elements have integral coefficients in the corresponding frame. On integral elements the relative coefficient is the absolute one multiplied, up to integral errors, by a scalar of valuation $\delta_2=1$, $\delta_3=1/2$ or $\delta_p=0$ for $p\ge5$.
+\item Integral changes of chart unramified over $F_v$ with unit denominator preserve nonpositive lower bounds for the relative coefficient. At an unramified coordinate of positive valuation $c$ over $F_v$ the bound is $c-1/e(F_v/\Q_p)$.
+\end{itemize}
+\end{hypothesis}
+
+The specification follows \cite[\S5]{P} and its later source \cite{PS}. Its proposed origin is \cite[Theorem~10.2 and Lemma~10.3]{O}, with the selected-embedding normalization and treatment of stability in \cite[Lemma~5]{J}. The general theorem there is formulated with stability and the relative comparison involves a scalar and a different correction. We take \eqref{eq:spectral} and the stated rules as external hypotheses, without claiming their independent verification. Neither an explicit threshold on $X$ nor any of the twelve numerical conclusions in \Sref{s:bits} is part of this input.
+
+\section{Global and local comparisons}
+
+\subsection{The archimedean error at a variable ratio}\label{s:arch}
+
+Fix an integer $N\ge80$ such that $M/J\ge2^N$ and put $Y=2^N-1$. Then $|y|\ge Y$ and $\log A\ge\log M-1/Y$. The identities
+\[
+ y=-\frac{(T-1)(T-9)^3}{64T^3},\qquad
+ 1-y=\frac{(T^2+18T-27)^2}{64T^3}
+\]
+account for all branch values by differentiation. Since $A,B>0$ are distinct, $y\notin\{0,1,\infty\}$ and all roots in \eqref{eq:quartic} are simple. Its content is $c_f=\gcd(J,64)$, by the leading and cubic coefficients in $T$.
+
+On $|T|=1$, $|(T-1)(T-9)^3|\le2000<64Y$. Rouch\'e's theorem gives three inner roots and one outer. Each inner root satisfies
+$|T|^3\le2000/(64Y)<10^{-18}$. Substituting $|T|<10^{-6}$ into the equation sharpens this to $|T|^3\le11.4/Y$. For the outer root, division by $|T|^4$ gives $|T|^{-1}\le32/Y$. The logarithmic Mahler measure of $f$ is at most
+$\log(64M+2000J)\le\log(64M)+32/2^N$.
+
+By Gauss's lemma the sum of ordinary parameter heights is the Mahler measure minus $\log c_f$. The squared norm computed above adds the archimedean correction
+$\tfrac12\log(1+\min(|T|,|T|^{-1})^{1/6})$ per root after summation over the fibre. Write
+\[
+ G_v(Z)=\frac{\slot_v(P_Z)-w_v\log2}{R}.
+\]
+Weights may be chosen separately for every root. Summing \eqref{eq:spectral} and using the twelve lifts of each $T$ gives
+\begin{align}
+ \sum_{p,v\mid p}n_v\log p\sum_Z G_v(Z)+\log c_f
+ &\le \log M+6\log2+48\Phi+E^\infty_N,\label{eq:arch}\\
+ E^\infty_N&=18\log(1+(11.4/Y)^{1/18})+6(32/Y)^{1/6}+32/2^N.\notag
+\end{align}
+The dependence on $N$ will allow us to change profile as $K$ varies.
+
+\subsection{Positive weights and unramified primes}\label{s:positive}
+
+For $\vv(t)\ge c$, $\vv(\EF t)\ge d$ with $d\le c$, at shift $x=zw_v$ the isolated readings of \cite[(16)]{J} are bounded below by
+\[
+ I_1(x;c,d)=\min(x/2,c-x/2),\qquad I_2(x;c,d)=\min(x,d,2c-x).
+\]
+Indeed the smaller column valuation is $a=\min(x/2,\vv(t)-x/2)$. Eliminate the other entry using the integral ratio of the two constant brackets. On the first kernel the pivot column times $\xi_i$ and the eliminated column give second valuations $a$ and $\vv(\EF t)-a$. This gives the two-layer estimate. Imposing earlier vanishing conditions can only raise a pivot. Define
+\begin{equation}\label{eq:s}
+ s_d=\frac{12}{R}\left(\int_1^{11} I_{o(z)}(z/6;1,d)\,d\mu
+                    -\frac{\log2}{6}\right),\qquad s=s_{2/3}.
+\end{equation}
+Twelve marks with contact $c$ and coefficient bound $cd$ thus give at least $c s_d$ in total using $w_v=c/6$. A coefficient bound lowered by $a_0\ge0$ loses at most $\lambda a_0$ per mark. Only the second layer can change.
+
+For a nonzero element of a local field of absolute ramification index $e_0$ one has
+\begin{equation}\label{eq:logcoef}
+ \vv(\cL(x))\ge-1-\vv_p(e_0).
+\end{equation}
+To see this take a uniformizer $\pi$ with Eisenstein polynomial $P$ over the unramified part. The nonzero terms of $P'(\pi)$ have distinct fractional parts of valuations. Its leading term gives $\vv(P'(\pi))\le\vv_p(e_0)+1-1/e_0$. Differentiation modulo integral error gives $\vv(\partial\pi)\ge-\vv(P'(\pi))$. A unit expanded in the power basis has the same lower bound for its absolute first coefficient. Separating powers of $\pi$ proves \eqref{eq:logcoef}. The same argument for a tame unit gives the stronger bound $-1+1/e_0$.
+
+For $p\ge5$ all the centres above $0,1,\infty$ in the two identities of \Sref{s:arch} remain distinct. The twelve simple and twelve triple centres over zero, the twenty-four double centres over one, and the poles of degrees $12,36$ are tame. At a centre of local degree $j$, if the corresponding branch parameter has valuation $a_0>0$, then all $j$ roots have depth $a_0/j$ relative to the unramified centre. This follows by absorbing a unit in the local parameter after an unramified extension. The root extensions are tame. By \eqref{eq:logcoef} the zero-weight loss is at most $\lambda(j-a_0)_+$ in total. Outside the branch residues the roots are unramified.
+
+For $m>0$ use the twelve simple targets with weight $m/6$. The contact is $m$ and the coefficient bound is $m-1$. Including the triple centres, the loss from $sm$ is at most
+\[
+ 12\lambda(1-m/3)_++12\lambda(3-m)_+=16\lambda(3-m)_+.
+\]
+At $n>0$ the double centres cost at most $24\lambda(2-n)_+$, and at $\ell>0$ the poles cost at most $\lambda((12-\ell)_++(36-\ell)_+)$. Thus $\sum_ZG_v(Z)\ge sm-\lambda W_p$ for $p\ge5$.
+
+
+\section{Common kernels at the two ramified primes}
+
+We give the finite procedure explicitly. The propagation argument is due to Pineda Montoya \cite[Lemmas~5.6--5.7]{P}. Profile A requires two additional order lists at two. In particular its two disjoint intervals of second-order readings must be handled together.
+
+\subsection{Propagation and exact contact}
+
+Take slots at a prime $p=2,3$ and put $r_*=\tfrac12$,
+$a_{ih}=p^{i-h}$ and $b_{ih}=r_*\min(1,a_{ih})$. Suppose an integral input $X$ has $v_i(X)\ge x_i\ge0$. For a fixed slot $j$ define
+\begin{equation}\label{eq:prop}
+ P_j(x)=\max\left(\{x_j\}\cup
+  \left\{\min(a_{jh}x_h,b_{jh}+P_j(z^{(h)})):h\ne j,\ x_h>0\right\}\right),
+\end{equation}
+where $z^{(h)}_j=z^{(h)}_h=0$ and $z^{(h)}_i=\pos{\min(x_i,a_{ih}x_h)-b_{ih}}$ otherwise.
+This recursion terminates since the number of positive entries off $j$ decreases. It gives $v_j(X)\ge P_j(x)$. Indeed subtract $[\theta_h X]_h$ from $X$ and divide by $\xi_h$. By \eqref{eq:frame} the new integral input has lower bounds $z^{(h)}$. Induction, followed by substituting back, gives each displayed minimum.
+
+At zero weight let $c=\vv(t)\ge0$ be the \emph{exact} coordinate depth, and write $e=(-\vv(\EF t))_+$, taking $e=0$ if the coefficient is zero. Fix $0\le a\le e\le b\le D$. For a word of orders $j_i=1,2$ and a prescribed reading order, count the previous requests $s_i$ at each slot before each new reading. Start two depth arrays with
+\[
+ (x_i,y_i)=
+ \begin{cases}
+ (0,0)&s_i=0,\\
+ (c,0)&s_i=1,\\
+ (c+a,a)&s_i=2 .
+ \end{cases}
+\]
+Apply \eqref{eq:prop} simultaneously to both arrays at all positions. Then at each previously read slot make the simultaneous update
+\[
+ (x_i,y_i)\longleftarrow
+ \big(\max(x_i,c+y_i),\max(y_i,x_i-c)\big).
+\]
+Use three rounds of these two updates. If this is the first reading at slot $i$, record $p^{-i}\min(x_i,c+y_i)$. For the second reading let
+\[
+ z_h=\begin{cases}
+ \pos{y_h+\min(1,p^{h-i})(c-r_*)} & h\ne i,\ s_h>0,\\
+ 0&\text{otherwise}
+ \end{cases}
+\]
+and record $p^{-i}\big(D-b+\min(P_i(z)+a,y_i)\big)$.
+
+\begin{lemma}\label{l:saving}
+The sum recorded in this procedure is a lower bound for the saving over the isolated baseline $-D\sum_{j_i=2}p^{-i}$ on the word.
+\end{lemma}
+\begin{proof}
+A vanished first layer forces the exact relation $v_i(X_1)=c+v_i(X_2)$, including simultaneous zeros. The second layer on this kernel is
+\[
+ \theta_i Z+(\EF t)\theta_i X_2,\qquad
+ Z=(X_1+[t]_i X_2)/\xi_i .
+\]
+Since $Z$ is integral, second-layer vanishing forces $v_i(X_2)\ge e$. These facts give the initial arrays and the updates. For $h\ne i$ with a vanished first reading,
+\[
+ \theta_h(\xi_i)\theta_h Z=(\theta_h[t]_i-t)\theta_h X_2 .
+\]
+Hence $v_h(Z)\ge z_h$ and the second pivot is at least $\min(P_i(z),y_i-e)$. Its gain over $-D$ is at least $D-e+\min(P_i(z)+e,y_i)$, which dominates the recorded expression. The first pivot follows by addition. All bounds hold on the entire preceding kernel.
+\end{proof}
+
+If $e$ exceeds $D$ by at most $\delta$, the last bin, with $a=7D/8$ and $b=D$, still gives its recorded saving with a loss of at most $\delta$ on each second reading. The prior column bounds use only $e\ge a$ in this argument. After integration the excess costs at most $\lambda\delta$ per mark.
+
+\subsection{The five dyadic words}
+
+Put $\alpha=1+\rho$, $\eta=7-\rho$, $\xi=5+\rho$ and $\omega=11-\rho$. For profile A, writing orders at $u,2u,4u,\ldots$ in slot order, the lists and reading sequences are as follows. In a sequence the digit $i$ denotes the slot, beginning at zero. Its second occurrence asks for the second layer.
+\begin{center}
+\begin{tabular}{@{}clcc@{}}
+\toprule
+Word& Set of $u$ in $[1,2)$ & $c\ge3/8$ & $c<3/8$\\
+\midrule
+1122 & $[1,\omega/8)$ & 322103 & 332210\\
+1121 & $[\omega/8,\alpha/2)$ & 32210 & 30221\\
+1221 & $[\alpha/2,11/8)$ & 322110 & 221130\\
+122 & $[11/8,\eta/4)\cup[\xi/4,2)$ & 22110 & 22110\\
+121 & $[\eta/4,\xi/4)$ & 2110 & 1120\\
+\bottomrule
+\end{tabular}
+\end{center}
+For profile B only $1122,1221,122$ occur, on $[1,6/5)$, $[6/5,11/8)$ and $[11/8,2)$ respectively. Use the same reading sequences.
+
+Apply Lemma~\ref{l:saving} with $a=jD/8$, $b=(j+1)D/8$ for $0\le j<8$. Take the minimum over the eight bins after summing all readings of the word. The following entries are $128$ times this minimum. The calculation uses only rational arithmetic.
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$c$ & $D$ &1122&1121&1221&122&121\\
+\midrule
+$3/8$ & $1$ &88&72&102&80&60\\
+$3/8$ & $3/2$ &88&72&102&80&60\\
+$7/16$ & $3/2$ &88&76&103&80&62\\
+$1/2$ & $1$ &88&80&104&80&64\\
+$5/8$ & $1/2$ &90&78&96&78&64\\
+$3/4$ & $0$ &80&72&76&56&56\\
+$7/8$ & $0$ &80&76&78&60&60\\
+$1$ & $0$ &80&80&80&64&64\\
+\midrule
+$5/16$ & $2$ &84&66&101&80&58\\
+$1/4$ & $2$ &80&64&100&80&56\\
+$3/16$ & $2$ &76&60&99&80&54\\
+$1/8$ & $2$ &72&56&98&80&52\\
+$1/16$ & $2$ &68&47&97&80&50\\
+$0$ & $3/2$ &63&16&96&80&48\\
+$0$ & $7/6$ &49&16&96&80&48\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let the normalized mass of a word be the $d\mu(u)$ measure of its set, divided by $R$. Write $L_2(c,D)$ for $\lambda D$ minus the sum of the entries in its row times their normalized masses divided by $128$. This is an upper bound on the loss from a zero-weight mark. A negative loss gives a gain.
+
+\subsection{Ternary words and gains at positive shifts}
+
+At three use only lower bounds on the contact, as in \cite[\S5.7]{P}. For $D\ge1/2$ set $f_1(t)=\min(t,1/2+(t-1/2)/3,2/3)$. The savings for the five possible words are
+\[
+\begin{array}{c|ccccc}
+ \text{word}&122&121&12&22&11\\ \hline
+ \text{saving}&\min(4D/9,1/9+f_1(D)/3)&\min(D/3,2/9)&1/6&1/3&0 .
+\end{array}
+\]
+Indeed, read the first double slot twice. Both columns then have depth at least $e$ at that slot. At the next slot the depths are at least $\min(1/2,3e)$. The first pivot gains this amount, and a second pivot gains at least $\min(1/2,e)$ over $-e$. For a first reading at zero after a double reading at slot one we have depth at least $\min(1/2,e)/3$. In $122$ read both double slots before slot zero, obtaining at least $f_1(e)/3$ there by \eqref{eq:prop}. Add $(D-e)\sum_{j_i=2}3^{-i}$ to the weighted gains. The resulting lower bounds are concave in $e$, so it suffices to check $0,D$. For $e>D$ use the same excess rule. Let $L_3(D)$ be $\lambda D$ minus the mass-weighted savings, with masses defined as at two.
+
+For positive weight on a ramified prime assume $c=\vv(t)\ge1$ and $\vv(\EF t)\ge c-1/2$. We use the adjacent slots $z/p,z$, with $2\le z<4$ at two and $3\le z<q_3$ at three. Here $q_3=\min(6,\eta)$ for profile A and $q_3=6$ for B. The lower slot has order one in these ranges. Put $x=cz/6$. On the lower kernel the first unshifted input has depth at least $c-x/p$ there, hence depth at least $1/2$ at the upper slot by \eqref{eq:frame}. The first upper pivot improves by at least $\min(1/2,c-x)$ over $x/2$. If the upper order is one, $z\le\alpha<3$, and this gives $1/2$.
+
+For a double upper slot its first vanishing forces the second input to depth at least $(1/2-c+x)_+$. After elimination the quotient term has valuation at least $x/2$, and the coefficient term has valuation at least
+$c-1/2-x/2+(1/2-c+x)_+\ge x/2$. Thus the upper slot gives at least $I_2(x;c,c-1/2)+1/2$. Integrating on the stated ranges, twelve marks gain
+\begin{equation}\label{eq:J}
+ J_2=6(1/2-1/4)/R,\qquad J_3=6(1/3-1/q_3)/R.
+\end{equation}
+For $c\ge2$ they give at least $cs_{3/4}+J_p$ by monotonicity. For $c=1$ the corresponding lower bound is $s_{1/2}+J_p$.
+
+\section{The deficit at two and three}\label{s:deficit}
+
+We need to bound the quantity
+\[
+ B_p=sm-\sum_Z G_v(Z)-\vv(c_f)-\lambda W_p
+\]
+for each of the two remaining primes. We work out the valuations to show which parts of \cite[Proposition~5.8]{P} are independent of the order profile. In particular we need the weak multiplicities $m=1,2$ and $n=1$ that can occur after dividing by $g$.
+
+Take $Z_*$ to be $Z$ or $1/Z$, whichever is integral. For an integral chart based at a twelfth root of unity with unit denominator, the coordinate determinant is a unit. The extension from $F$ to $\Q(\zeta)$ has basis $1,\zeta$ of discriminant $-1$. Hence its local extensions are unramified and the transfer rules allow the upper bound
+\begin{equation}\label{eq:D}
+ e\le D=\pos{-\vv(\partial Z_*)-\delta_p}.
+\end{equation}
+One may increase $D$ throughout. For a finite unramified coordinate of positive depth $c$ over $F_v$ we can instead use the relative coefficient bound $c-1/2$.
+
+\subsection{The dyadic valuations}
+
+Write $W=T-1$, $t_0=\vv(W)$. For $\ell=0$ reduction of the quartic shows all $T$ are units and either $m>0$ or $n>0$. When $0\le m\le6$ the identity
+$\vv(W)+3\vv(W-8)=6+m$ gives equal depths $t_0=(6+m)/4$, since distinct depths would make the sum exceed $12$. When $1\le\ell\le5$ we still have unit roots with the same calculation at $m=-\ell$.
+
+There are four twelfth roots of unity reducing to the residue of $Z$. Their mutual depths are $1/2$ or $1$. The sum of the four distances in valuation units from $Z$ is $t_0$. With the nearest root as flag, the exact contact $c$ for $t_0\le3$ is
+\[
+ c=t_0/4\quad (t_0\le2),\qquad c=(t_0-1)/2\quad(2\le t_0\le3).
+\]
+In fact all depths agree in the first case, and the second case has two depths $1/2$ and two equal larger depths, allowing equality at the boundary. A depth greater than one would give $t_0>3$.
+
+\paragraph{Small positive $m$.}
+For $1\le m\le6$ differentiate the identity
+\[
+ y=-W^4(1-8/W)^3/(64(1+W)^3)
+\]
+logarithmically. The coefficient of $\cL(W)$ is
+\[
+ \frac{W^2+20W-8}{W(1-8/W)(1+W)} .
+\]
+The remaining terms have valuation at least $-1$ by the integral error rules and \eqref{eq:logcoef} for rational constants. The numerator has valuation three, so $\vv(\cL(W))\ge t_0-4$. Consequently $\vv(\partial T)\ge\min(0,2t_0-4)$. Passing from $T$ to $Z$ loses two and the relative correction restores one. For $m=1,2$ we may take $D=3/2,1$, respectively.
+
+For $3\le m\le6$, the two factors $Z^6\pm1$ have depths $1$ and $t_0-1>1$ because they differ by two. Choose $L=\pm Z^6-1$ of the larger depth. From $W=2L(1+L/2)$ the multiplier of $\cL(L)$ is the unit $2(1+L)/(2+L)$. All other logarithmic terms have valuation at least $-1$. Hence $\vv(\cL(L))\ge t_0-4$ and $\vv(\partial(1+L))\ge\min(0,2t_0-5)$. Here the passage from the sixth power to $Z$ costs one, exactly the relative correction. Thus $D=(5-2t_0)_+$.
+
+\paragraph{Large positive $m$.}
+When $m\ge7$, put $W=2^{m-3}u$ in the equation $W(W-8)^3+64y(1+W)^3=0$. Division by $2^{m+6}$ leaves a linear reduction with unit root, giving one rational local $T$ with depth $m-3$ from one. The remaining three satisfy $\vv(W)=3$, $\vv(T-9)=1+m/3>3$ by the valuation sum and uniqueness at the simple root. With $L'=T-9$ the logarithmic multiplier in the identity for $y$ is
+\[
+ 3+L'/(8+L')-3L'/(9+L').
+\]
+It is a unit. Write $8+L'=8(1+L'/8)$ to see that the remaining terms have valuation at least $-1$. Thus $\vv(\cL(L')),\vv(\cL(W))\ge-1$. Using the signed sixth power again gives $D=0$, with $c=1$ for these $36$ marks.
+
+For the rational $T$, substitute $Z=1+2^{m-5}u$ in $Z^{12}-T$. After division by $2^{m-3}$ the linear term has unit coefficient and higher terms vanish modulo two since $\vv_2\binom{12}{2}=1$ and $m-5\ge2$. The rational local root and its twelfth-root translates give twelve unramified coordinates over $F_v$ of contact $m-5$. Their contribution is at least $(m-5)s_{3/4}+J_2$.
+
+\paragraph{Positive $n$.}
+Here $t_0=3/2$. Define $S=W^2/8+5W/2-1$. The square identity gives $S^2=(1-y)T^3$, hence $\vv(S)=n/2$. Compare the derivative of the integral sum for $S$ with $S/2$ times the logarithmic derivative of its square. The multiplier of $\cL(W)$ is
+\[
+ W^2/4+5W/2-3SW/(2T).
+\]
+Its terms have depths $1,1/2,(n+1)/2$. The error terms have depths at least $\min(-1,n/2-2)$ because of the factor $S/2$ on the square side. Therefore $\vv(\partial W)\ge\min(0,n/2-1)$. Equation \eqref{eq:D} gives $D=3/2$ for $n=1$ and $D=1$ otherwise.
+
+\paragraph{Poles.}
+For $1\le\ell<6$, the numerator $W^2+20W-8$ has depth $2t_0<3$. Thus the multiplier of $\cL(W)$ has depth $t_0$, giving $\vv(\partial W)\ge-1$ and $D=2$. For $\ell=6$ the reduced quartic $T^4+T^3+1$ is separable, so $D=2$ still suffices. For $\ell>6$ there are no unit roots. From the equation for $y$, the depths of $T$ are $6-\ell$ and $(\ell-6)/3$, with multiplicities one and three by the unit product. The logarithmic multiplier
+$T/(T-1)+3T/(T-9)-3$ is a unit, using $1/T$ as parameter at the large root. Thus $\vv(\cL(T))\ge-1$. For the corresponding groups of $j=12,36$ marks, respectively, including $\ell=6$, we may use
+\[
+ D=\pos{2-(\ell-6)/j}\le
+ \begin{cases}
+ 3/2+(12-\ell)_+/12 & j=12,\\
+ 7/6+(36-\ell)_+/36& j=36 .
+ \end{cases}
+\]
+Choose a weight-zero chart with $c=0$ by taking a flag and complementary direction whose reductions differ from the mark and one another. The three distinct root-of-unity residue directions suffice.
+
+\paragraph{Dyadic summary.}
+In the next table $L=L_2$ and $(c_m,D_m)$ for $1\le m\le6$ are
+\[
+ (7/16,3/2),\ (1/2,1),\ (5/8,1/2),\ (3/4,0),\ (7/8,0),\ (1,0).
+\]
+Applying the preceding bounds, the excess rule and $\vv(c_f)=\min(6,\ell)$ gives the following estimates. For $m\ge7$ use $s_{3/4}\ge s$.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Case&Upper bound for $B_2$\\
+\midrule
+$n=1$ & $48L(3/8,3/2)-24\lambda$\\
+$n\ge2$&$48L(3/8,1)$\\
+$1\le m\le6$&$ms+48L(c_m,D_m)-16\lambda(3-m)_+$\\
+$m\ge7$&$7s-2s_{3/4}+36L(1,0)-J_2$\\
+$1\le\ell\le5$&$48L((6-\ell)/16,2)-\ell-(48-2\ell)\lambda$\\
+$\ell\ge6$&$12L(0,3/2)+36L(0,7/6)-6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The ternary valuations}
+
+Here the local equation takes the form $64y=(1-T)(1-9/T)^3$. When $y$ is integral, $T$ is integral by the monic equation in $T$.
+
+\paragraph{Positive $m$.}
+The simple unit root has $\vv(T-1)=m$ and lies in $\Q_3$. The other roots have valuation two since a valuation in $(0,2)$ would give $y\equiv1$ and one above two would give a pole. Put $T=9(1+L)$ at these roots. Then $\vv(L)=m/3$ and the coefficient of $\cL(L)$ in the logarithmic equation for $y$ is
+\[
+ 3-3L/(1+L)-9L/(1-9(1+L)).
+\]
+It has depth one. Thus $\vv(\cL(L))\ge-2$ and $\vv(\cL(T))\ge\min(-1,m/3-2)$. With $\vv(Z)=1/6$, division by twelve followed by relative correction gives $D=2,5/3,4/3$ for $m=1,2,\ge3$, respectively.
+
+At the simple root, use $D=1/2$ if $m=1$. Otherwise $Z=1+3^{m-1}u$ in $Z^{12}-T$, followed by division by $3^m$, gives a simple linear reduction since $3\mid\binom{12}{2}$. Translating the local root as at two gives twelve unramified coordinates over $F_v$ of contact $m-1$. Their contribution is at least $s_{1/2}+J_3$ for $m=2$, and at least $(m-1)s_{3/4}+J_3$ thereafter.
+
+\paragraph{No positive order.}
+If $m=n=\ell=0$ then $y\equiv-1\bmod3$. Again there is one rational local unit root, reducing to $-1$, allowing $D=1/2$. For the other three put $T=9L$, with $L,L-1$ units. The multiplier $3/(L-1)-9L/(1-9L)$ has depth one. As $y$ is a rational unit we get $\vv(\cL(L))\ge-1$ and $D=4/3$.
+
+\paragraph{Positive $n$.}
+All four roots reduce to zero. Write $t_1=\vv(T)$. From $64(1-y)T^3=(T^2+18T-27)^2$,
+\[
+ n=t_1\quad(t_1<3/2),\qquad
+ n\ge3/2\quad(t_1=3/2),\qquad
+ n=6-3t_1\quad(t_1>3/2).
+\]
+For $n\ge2$ all depths thus equal $3/2$. The ramification index of $\Q_3(T)$ is even and at most four, hence tame. Adjoining $\sqrt{27}$ requires at most an unramified extension because $27$ has even order there and two is a unit. Apply the tame unit bound of \Sref{s:positive} to $T/\sqrt{27}$. Also $2\cL(\sqrt{27})$ and $3\cL(3)$ agree modulo integral terms. This gives $\vv(\cL(T))\ge-3/4$. Since $\vv(Z)=1/8$ we may take $D=9/8$.
+
+For $n=1$, the sum of depths is six, so one is $1$ and three are $5/3$. With depth one write $64(1-y)=T(1+18/T-27/T^2)^2$. Both correction terms vanish in the residue field and the logarithmic multiplier is a unit. Hence $\vv(\cL(T))\ge-1$. With depth $5/3$, put $u=T^2/27$, $v'=2T/3$ of depths $1/3,2/3$. Factoring out $-27$ before differentiating gives the multiplier
+\[
+ -3-2(2u+v')/(1-u-v')
+\]
+of depth $1/3$, giving $\vv(\cL(T))\ge-4/3$. The resulting bounds on $D$ are $17/12$ and $61/36$.
+
+\paragraph{Poles.}
+Since $1/y$ has a simple zero at $1/T=0$ with unit slope, one local root is rational of valuation $-\ell$. The other three have depth $2+\ell/3$ from the equation for $y$. They have degree at most three. Equation \eqref{eq:logcoef} gives bounds $-1$ and $-2$ for the logarithmic coefficients. Applying \eqref{eq:D} gives the respective bounds
+\begin{align*}
+ \pos{3/2-\ell/12}&\le1/2+(12-\ell)_+/12,\\
+ \pos{5/2-(2+\ell/3)/12}&\le4/3+(36-\ell)_+/36 .
+\end{align*}
+The excess costs here are covered by $\lambda W_3$.
+
+\paragraph{Ternary summary.}
+With $L=L_3$, the resulting bounds are
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Case&Upper bound for $B_3$\\
+\midrule
+$m=n=\ell=0$ or $\ell>0$&$12L(1/2)+36L(4/3)$\\
+$n\ge2$&$48L(9/8)$\\
+$m\ge3$&$3s-2s_{3/4}+36L(4/3)-J_3$\\
+$m=1$&$s+12L(1/2)+36L(2)-32\lambda$\\
+$m=2$&$2s-s_{1/2}+36L(5/3)-J_3-16\lambda$\\
+$n=1$&$12L(17/12)+36L(61/36)-24\lambda$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Twelve logarithmic comparisons}\label{s:bits}
+
+Let $b_p$ be an upper bound on the maximum of the entries in the corresponding table of \Sref{s:deficit}. Since $\sum_p m\log p=\log A$, the local estimates and \eqref{eq:arch} imply
+\begin{equation}\label{eq:combine}
+ (s-1)\log M\le
+ (6+b_2)\log2+b_3\log3+48\Phi+E_N+46\lambda H\log2,
+ \qquad E_N=E_N^\infty+s/Y.
+\end{equation}
+The factor $s/Y$ comes from replacing $\log A$ by $\log M$. In particular the content term in \eqref{eq:arch} has already been used in $B_2$.
+
+\subsection{The coefficient of the weight}
+
+For completeness, we derive the identity of \cite[Proposition~9]{J}. The all-single profile on $[1,11)$ has $R=10/11$. Its contribution to $R(s-1)$ is
+\[
+ \int_1^6\frac{dz}{z}+\int_6^{11}(12-z)\frac{dz}{z^2}-2\log2-\frac{10}{11}
+ =\log(9/11).
+\]
+For profile A the additional integrand of $R(s-1-\rho\lambda)$ against $d\mu$ is $\min(z,8-z)-(1+\rho)$ on $[\alpha,\eta)$ and its reflection in $6$ on $[\xi,\omega)$. Integrating the two linear tents gives
+\[
+ R(s-1-\rho\lambda)
+ =\log\frac{9}{11}+\log\frac{16}{\alpha\eta}+\log\frac{64}{\xi\omega}
+ =\log\frac{9216}{11(16-(3-\rho)^2)(64-(3-\rho)^2)}=0 .
+\]
+Thus $46\lambda/(s-1)=\beta$ exactly. We use $32.12$ as an upper bound on this coefficient for profile B.
+
+\subsection{Rational enclosures}
+
+We include the numerical procedure to make the external calculations reproducible. All endpoints in the following table are rounded outwards.
+\begin{center}
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+Profile&$s$ lower&$\Phi$ upper&$b_2$ upper&$b_3$ upper&$46\lambda/(s-1)$\\
+\midrule
+A&1.3398756&0.154980&$-1.7267$&7.80731&$\beta$\\
+B&1.3663667&0.145658&$-1.1255$&8.46645&$<32.12$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The polynomial $11(16-(3-r)^2)(64-(3-r)^2)-9216$ is strictly increasing on $(1,3)$. Testing its signs at $1.4510563878664701$ and $1.4510563878664702$ encloses $\rho$, giving $31.70<\beta<31.702$.
+
+For an interval $[u,v)$ of order $j$ in \eqref{eq:s}, take $a=1$ for $j=1$ and $a=d$ for $j=2$. Clip $6a$ and $6(2-a)$ to $[u,v]$ to give $x$ and $y'$ respectively. The integral on this interval is
+\[
+ \frac j2\left(\frac16\log\frac{xy'}{uv}
+       +a\left(\frac1x-\frac1{y'}\right)
+       +2\left(\frac1{y'}-\frac1v\right)\right)
+\]
+by integrating the linear and constant pieces separately. For the word masses split $[1,p)$ at each endpoint scaled there by a power of $p$. Integrate each constant word using $1/u-1/v$ on a resulting piece $[u,v)$.
+
+Use closed rational intervals with endpoints rounded outwards on a grid of spacing $10^{-17}$. For a positive logarithm argument, scale by powers of two to $1\le x\le2$. Put $t=(x-1)/(x+1)$. Then
+\[
+ 0\le \log x-2\sum_{j=0}^{23}\frac{t^{2j+1}}{2j+1}
+ \le\frac{2t^{49}}{49(1-t^2)}.
+\]
+At a shared endpoint in $f_0$, use monotonicity on $[0,1/4]$. In \eqref{eq:phi} only an upper bound is needed. The inequality $\Gamma_0>2.415$ follows from $\gamma_{\rm Euler}>\sum_{j=1}^{10000}1/j-\log10001$ and $\pi>3.14159$. Upper bounds on the two roots in $E_N$ are checked by integer powers. The script \file{check.py} uses these formulas and the full enclosures before display rounding.
+
+Set $z=\log_2 M$ and $k=\log_2 J$. Dividing \eqref{eq:combine} by $(s-1)\log2$ gives the twelve implications
+\begin{equation}\label{eq:bits}
+ z-k\ge N \quad\Longrightarrow\quad z<b_N+\beta_* H,
+ \qquad
+ \beta_*=\begin{cases}\beta&\text{for A},\\32.12&\text{for B}.\end{cases}
+\end{equation}
+More precisely the script checks that the quotient of $(6+b_2)\log2+b_3\log3+48\Phi+E_N$ by $(s-1)\log2$ is strictly less than the displayed $b_N$.
+\begin{center}
+\begin{tabular}{@{}crr@{\qquad}crr@{\qquad}crr@{}}
+\toprule
+Profile&$N$&$b_N$&Profile&$N$&$b_N$&Profile&$N$&$b_N$\\
+\midrule
+A&80&84.65&B&84&80.70&B&109&78.75\\
+A&141&81&B&87&80.35&B&115&78.46\\
+A&252&80.6&B&94&79.85&B&133&77.98\\
+B&81&81&B&102&79.20&B&137&77.95\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Combining the profiles}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Only primes dividing $K$ can carry positive weights, since outside $K$ the reduction does not change the endpoint multiplicities. Every $W_p$ is at most $46$. Put $r=\log_2 R_0$, so $0\le H\le r$. When $K=1$, $k=H=0$, $X=M$ and comparison B at $81$ gives $X<2^{81}$.
+
+Let $K\ge2$, hence $r\ge1$. Suppose
+\[
+ z\ge80.6+\max(k,\beta r).
+\]
+If any $p\mid K$ has $W_p\le40$, then $46(r-H)\ge6\log_2 p\ge6$. Comparison A at $80$ gives
+\[
+ z<84.65+\beta H\le84.65+\beta r-6\beta/46<80.6+\beta r ,
+\]
+a contradiction. This saving removes cases in which $k$ might otherwise be too large to change profile.
+
+In all other cases each prime of $J$ occurs to order at most three by \eqref{eq:weights}. Thus $k\le3r$, and $z-k\ge80.6+28.7r$ because $\beta>31.7$.
+\begin{itemize}
+\item For $1\le r\le2$ use B at $109$. We get $z<78.75+\beta r+0.42\cdot2$.
+\item For $2\le r\le6$ use B at $137$. We get $z<77.95+\beta r+0.42\cdot6$.
+\item For $r\ge6$ use A at $252$. We get $z<80.6+\beta H$.
+\end{itemize}
+Each bound contradicts $z\ge80.6+\beta r$. Exponentiation and multiplication by $g$ give the first inequality in \eqref{eq:main}.
+
+Finally, $g$ is powerful, since the minimum of the two orders at a common prime is at least two. For $p\mid g$ one has $\vv_p(K)\ge\vv_p(g)\ge2$, giving
+$\vv_p(g)+\beta\le\beta\vv_p(K)$. For $p\mid K$ outside $g$ the analogous inequality is automatic. This proves $gR_0^\beta\le K^\beta$ and completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:weighted}]
+For every prime of $J$, the hypothesis $\ell\le12$ gives $W_p=48-2\ell\ge2\ell$, hence $k\le23H$. Every positive cost is at least $16$, so either $H=0$ or $H\ge16/46$. Suppose $z\ge81+\beta H$. Then $z-k\ge81+8.7 H$. For $H=0$ comparison B at $81$ gives a contradiction. Otherwise use the following entries of \eqref{eq:bits}.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Range of $H$&Profile&$N$&$b_N+0.42u$\\
+\midrule
+$[16/46,0.7]$&B&84&80.994\\
+$[0.7,1.5]$&B&87&80.98\\
+$[1.5,2.5]$&B&94&80.90\\
+$[2.5,4]$&B&102&80.88\\
+$[4,6]$&B&115&80.98\\
+$[6,7]$&B&133&80.92\\
+$[7,\infty)$&A&141&\textemdash\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first six rows $u$ denotes the right endpoint. The lower endpoint ensures $z-k\ge N$. Since $32.12-\beta<0.42$, the last column gives $z<81+\beta H$ in these rows. The last row gives this directly. This proves the claimed bound.
+\end{proof}
+
+\section{Verification and scope}
+
+The proof has three distinct parts.
+\begin{enumerate}
+\item Hypothesis~\ref{hyp:main} is an external spectral and local input. The deductions through \eqref{eq:combine} are mathematical arguments outside Lean.
+\item The standalone script \file{check.py} verifies the $600$ dyadic bins, the local maxima, the interval estimates and all twelve strict numerical comparisons. Its output is in \file{verification/Arithmetic.txt}. This calculation uses rational arithmetic in Python. It does not enumerate candidate pairs.
+\item The Lean 4.36 files \file{Envelope.lean}, \file{Charges.lean} and \file{Simultaneous.lean} use Mathlib to verify the deduction from \eqref{eq:bits} to Theorems~\ref{t:main} and~\ref{t:weighted}. The Lean proposition \code{Simultaneous.Spectral} denotes the twelve implications for all reduced endpoints. It is an explicit premise in the final theorems. The file \file{verification/Lean.txt} reports the same three axioms for each of the ten declarations checked, namely \code{propext}, \code{Classical.choice} and \code{Quot.sound}. Corollary~\ref{c:hall} is an ordinary deduction outside Lean.
+\end{enumerate}
+The conditional status therefore applies to the whole bound. We make no claim of an unconditional exclusion, a unit-distance enumeration or priority for these estimates.
+
+\paragraph{Acknowledgements.}
+OpenAI Codex was used as a research, proof development, verification and writing tool. The author is responsible for the statements and their interpretation.
+
+\begin{thebibliography}{99}
+
+\bibitem{J}
+justin, \emph{Explicit gaps between cube-full and powerful integers},
+16 December 2026,
+\href{https://hexagonmath.org/pdf/2612.02830v1}{Hexagon 2612.02830v1}.
+See Theorem~1, \S\S3--7 and Appendix A.
+
+\bibitem{P}
+S.~Pineda Montoya, \emph{Spectral gaps and powerful neighbours},
+23 December 2026,
+\href{https://hexagonmath.org/pdf/2612.06748v1}{Hexagon 2612.06748v1}.
+See \S5 and the \href{https://hexagonmath.org/pdf/2612.06748v1\#page=45}{optimization question at the end of \S9, p.~45}.
+
+\bibitem{PS}
+S.~Pineda Montoya, \emph{Spectral gaps and powerful neighbours},
+\href{https://github.com/sapinedamo/weak-campana-sums/blob/d50f65215f30efbd4eb956d07caa806623401999/paper/series/III_Gaps.tex\#L136-L142}{source revision \texttt{d50f652}}, \file{III_Gaps.tex}, lines 136--142 and \S5.
+The source distinguishes the relative input, its unit restriction and the additional finite verification.
+
+\bibitem{O}
+OpenAI, \emph{Absolute spectral height inequalities on the projective line},
+14 December 2026,
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/build/main.tex\#L16272-L16392}{Theorem~10.2 and Lemma~10.3}, revision \texttt{d8a83e9}.
+
+\bibitem{E}
+OpenAI, \emph{The Erd\H{o}s--Mollin--Walsh conjecture and gaps in powerful progressions},
+14 December 2026,
+\href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026}{preprint}, revision \texttt{d8a83e9}, \S15.
+
+\bibitem{H}
+Kika Zen-U Hotta, \emph{Beal's conjecture, Pillai's equation and the strong Fermat--Catalan conjecture},
+\href{https://hexagonmath.org/pdf/2612.02415v1}{Hexagon 2612.02415v1},
+\S\S8--9.
+\end{thebibliography}
+\end{document}
